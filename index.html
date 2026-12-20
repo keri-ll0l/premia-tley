@@ -89,6 +89,19 @@ const regular=[
  {name:"Хейт года",image:"images/hate-year.png"},
  {name:"Коллаба года",image:"images/collab-year.png"}
 ];
+ const participants = {
+ "TLAY KING": [],
+ "TLEY QUEEN": [],
+ "Прорыв года": ["Прорыв года": [
+ {name:"Тестовый участник", image:"images/test.png", link:"https://tiktok.com"}
+],],
+ "ИРЛ-стример года": [],
+ "Пара / Шип года": [],
+ "Тренд года": [],
+ "Аудитория года": [],
+ "Хейт года": [],
+ "Коллаба года": []
+};
 function makeCard(item,isFeatured=false){
  const card=document.createElement("article");
  card.className=isFeatured?"card featured-card":"card slide";
@@ -97,7 +110,14 @@ function makeCard(item,isFeatured=false){
  const title=document.createElement("h2");title.textContent=item.name;
  const description=document.createElement("p");description.textContent="Выбери своего номинанта";
  const button=document.createElement("button");button.className="vote";button.textContent="ПРОГОЛОСОВАТЬ";
- button.addEventListener("click",()=>alert("Кандидаты появятся позже!"));
+button.addEventListener("click",()=>{
+ const candidates=participants[item.name] || [];
+ if(!candidates.length){
+  alert("Участники этой номинации пока не добавлены!");
+  return;
+ }
+ alert("Участники: "+candidates.map(p=>p.name).join(", "));
+});
  card.append(img,title,description,button);return card;
 }
 const featuredBox=document.getElementById("featured");
