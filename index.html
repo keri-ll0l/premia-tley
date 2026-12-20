@@ -10,7 +10,12 @@
 
 <style>
 *{box-sizing:border-box}
-:root{--pink:#ff8bd8;--purple:#b98cff;--muted:#b9a9c2}
+
+:root{
+ --pink:#ff8bd8;
+ --purple:#b98cff;
+ --muted:#b9a9c2;
+}
 
 body{
  margin:0;
@@ -187,6 +192,37 @@ main{
 
 .vote:active{transform:scale(.97)}
 
+.participant{
+ margin:18px auto;
+ padding:15px;
+ border:1px solid #a56bb55c;
+ border-radius:16px;
+ background:#ffffff08;
+ max-width:240px;
+}
+
+.participant-photo{
+ width:130px;
+ height:150px;
+ object-fit:cover;
+ border-radius:14px;
+ display:block;
+ margin:0 auto 12px;
+}
+
+.participant h3{
+ color:#f4c9ff;
+ margin:8px;
+}
+
+.participant a{
+ display:inline-block;
+ color:#ff9ddd;
+ text-decoration:none;
+ font-size:14px;
+ margin-bottom:8px;
+}
+
 .carousel-wrap{
  max-width:760px;
  margin:0 auto;
@@ -223,7 +259,9 @@ main{
  margin-bottom:10px;
 }
 
-.slide h2{font-size:clamp(23px,4vw,32px)}
+.slide h2{
+ font-size:clamp(23px,4vw,32px);
+}
 
 .carousel-controls{
  display:flex;
@@ -290,20 +328,28 @@ main{
 
 @media(max-width:650px){
  main{padding:38px 14px 60px}
+
  .intro{margin-bottom:43px}
+
  .featured-grid{
   grid-template-columns:1fr;
   gap:19px;
   margin-bottom:48px;
  }
+
  .featured-card{min-height:390px}
+
  .featured-card .art{height:245px}
+
  .art{height:205px}
+
  .slide{
   min-height:390px;
   padding:20px 14px 25px;
  }
+
  .slide .art{height:220px}
+
  .carousel-controls{gap:18px}
 }
 
@@ -402,29 +448,33 @@ function makeCard(item,isFeatured=false){
 
  card.append(img,title,description);
 
-if(item.participants){
- item.participants.forEach(person=>{
-  const participant=document.createElement("div");
-  participant.className="participant";
+ if(item.participants){
+  item.participants.forEach(person=>{
+   const participant=document.createElement("div");
+   participant.className="participant";
 
-  const photo=document.createElement("img");
-  photo.src=person.image;
-  photo.alt=person.name;
+   const photo=document.createElement("img");
+   photo.className="participant-photo";
+   photo.src=person.image;
+   photo.alt=person.name;
 
-  const name=document.createElement("h3");
-  name.textContent=person.name;
+   const name=document.createElement("h3");
+   name.textContent=person.name;
 
-  const link=document.createElement("a");
-  link.href=person.link;
-  link.textContent="TikTok";
-  link.target="_blank";
+   const link=document.createElement("a");
+   link.href=person.link;
+   link.textContent="TikTok";
+   link.target="_blank";
+   link.rel="noopener noreferrer";
 
-  participant.append(photo,name,link);
-  card.append(participant);
- });
+   participant.append(photo,name,link);
+   card.append(participant);
+  });
+ }
+
+ card.append(button);
+ return card;
 }
-
-card.append(button);
 
 const featuredBox=document.getElementById("featured");
 
