@@ -89,18 +89,25 @@ const regular=[
  {name:"Хейт года",image:"images/hate-year.png"},
  {name:"Коллаба года",image:"images/collab-year.png"}
 ];
- const participants = {
+ 
+const participants = {
  "TLAY KING": [],
  "TLEY QUEEN": [],
- "Прорыв года": ["Прорыв года": [
- {name:"Тестовый участник", image:"images/test.png", link:"https://tiktok.com"}
-],],
+ "Прорыв года": [
+  {
+   name: "Тестовый участник",
+   image: "images/test.png",
+   link: "https://tiktok.com"
+  }
+ ],
  "ИРЛ-стример года": [],
  "Пара / Шип года": [],
  "Тренд года": [],
  "Аудитория года": [],
  "Хейт года": [],
  "Коллаба года": []
+};
+
 };
 function makeCard(item,isFeatured=false){
  const card=document.createElement("article");
