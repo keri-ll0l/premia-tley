@@ -174,11 +174,25 @@ function makeCard(item,isFeatured=false){
  const button=document.createElement("button");button.className="vote";button.textContent="ПРОГОЛОСОВАТЬ";
 button.addEventListener("click",()=>{
  const list = participants[item.name] || [];
+ const modal = document.getElementById("voteModal");
+ const modalTitle = document.getElementById("modalTitle");
+ const participantsList = document.getElementById("participantsList");
+
+ modalTitle.textContent = item.name;
+ participantsList.innerHTML = "";
 
  if (list.length === 0) {
-  alert("Пока нет участников в этой номинации");
-  return;
+  participantsList.textContent = "Пока нет участников в этой номинации";
+ } else {
+  list.forEach(person => {
+   const entry = document.createElement("div");
+   entry.textContent = person.name;
+   participantsList.append(entry);
+  });
  }
+
+ modal.classList.add("open");
+});
 
  const names = list.map(person => person.name).join("\n");
  alert("Участники номинации «" + item.name + "»:\n\n" + names);
