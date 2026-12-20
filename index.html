@@ -117,7 +117,15 @@ function makeCard(item,isFeatured=false){
  const description=document.createElement("p");description.textContent="Выбери своего номинанта";
  const button=document.createElement("button");button.className="vote";button.textContent="ПРОГОЛОСОВАТЬ";
 button.addEventListener("click",()=>{
- alert("Номинация: "+item.name);
+ const list = participants[item.name] || [];
+
+ if (list.length === 0) {
+  alert("Пока нет участников в этой номинации");
+  return;
+ }
+
+ const names = list.map(person => person.name).join("\n");
+ alert("Участники номинации «" + item.name + "»:\n\n" + names);
 });
  card.append(img,title,description,button);return card;
 }
