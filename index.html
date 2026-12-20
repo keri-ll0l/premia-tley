@@ -350,8 +350,21 @@ main{
 
 <script>
 const featured=[
- {name:"TLAY KING",image:"images/tlay-king.png"},
- {name:"TLEY QUEEN",image:"images/tley-queen.png"}
+ {
+  name:"TLAY KING",
+  image:"images/tlay-king.png"
+ },
+ {
+  name:"TLEY QUEEN",
+  image:"images/tley-queen.png",
+  participants:[
+   {
+    name:"Кери",
+    image:"IMG_6854.png",
+    link:"https://www.tiktok.com/@askakinn1235"
+   }
+  ]
+ }
 ];
 
 const regular=[
@@ -387,9 +400,31 @@ function makeCard(item,isFeatured=false){
   alert("Номинация: "+item.name);
  });
 
- card.append(img,title,description,button);
- return card;
+ card.append(img,title,description);
+
+if(item.participants){
+ item.participants.forEach(person=>{
+  const participant=document.createElement("div");
+  participant.className="participant";
+
+  const photo=document.createElement("img");
+  photo.src=person.image;
+  photo.alt=person.name;
+
+  const name=document.createElement("h3");
+  name.textContent=person.name;
+
+  const link=document.createElement("a");
+  link.href=person.link;
+  link.textContent="TikTok";
+  link.target="_blank";
+
+  participant.append(photo,name,link);
+  card.append(participant);
+ });
 }
+
+card.append(button);
 
 const featuredBox=document.getElementById("featured");
 
