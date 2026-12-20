@@ -75,6 +75,16 @@ main{max-width:1200px;margin:auto;padding:52px 24px 90px}
     <div class="dots" id="dots" aria-label="Выбрать номинацию"></div>
   </section>
 </main>
+ 
+<div class="modal" id="voteModal">
+ <div class="modal-content">
+  <button class="modal-close" id="closeModal">×</button>
+  <h2 id="modalTitle">НОМИНАЦИЯ</h2>
+  <p>ВЫБЕРИ СВОЕГО ФАВОРИТА</p>
+  <div id="participantsList"></div>
+ </div>
+</div>
+ 
 <script>
 const featured=[
  {name:"TLAY KING",image:"images/tlay-king.png"},
