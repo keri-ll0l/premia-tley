@@ -79,7 +79,7 @@ h1 {
 
 .featured {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -90,6 +90,7 @@ h1 {
   background: var(--card);
   backdrop-filter: blur(15px);
   box-shadow: 0 15px 50px rgba(0,0,0,.2);
+  min-width: 0;
 }
 
 .art {
@@ -133,22 +134,34 @@ h1 {
   transform: scale(.97);
 }
 
+/* КАРУСЕЛЬ НОМИНАЦИЙ */
+
 .regular-wrap {
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 
 .regular-viewport {
+  width: 100%;
   overflow: hidden;
   border-radius: 24px;
+  touch-action: pan-y;
 }
 
 .regular-track {
   display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
   transition: transform .35s ease;
+  will-change: transform;
 }
 
-.slide {
+.regular-track > .slide {
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 100%;
+  max-width: 100%;
 }
 
 .carousel-controls {
@@ -168,6 +181,7 @@ h1 {
   color: white;
   font-size: 23px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .arrow:disabled {
@@ -195,6 +209,7 @@ h1 {
   background: #57465f;
   border: none;
   padding: 0;
+  cursor: pointer;
 }
 
 .dot.active {
@@ -322,26 +337,42 @@ h1 {
 
 .pair-name {
   text-align: center;
-  font-size: 26px;
+  font-size: 27px;
   font-weight: 900;
   line-height: 1.4;
-  padding: 55px 10px;
-  background: linear-gradient(135deg,rgba(255,139,216,.12),rgba(185,140,255,.12));
+  padding: 65px 10px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,139,216,.12),
+    rgba(185,140,255,.12)
+  );
   border: 1px solid var(--border);
   border-radius: 18px;
 }
 
 @media(max-width:650px) {
   .container {
+    width: 92%;
     padding-top: 25px;
   }
 
   .featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0,1fr);
   }
 
   .art {
     height: 310px;
+  }
+
+  .regular-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .regular-track > .slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    width: 100%;
   }
 
   .modal-box {
@@ -390,7 +421,7 @@ h1 {
 
 </div>
 
-<!-- ОКНО ГОЛОСОВАНИЯ -->
+<!-- ОКНО УЧАСТНИКОВ -->
 
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -432,7 +463,7 @@ const darya = {
   telegram: "https://t.me/sv33taya"
 };
 
-/* ПАРЫ — МОЖНО ДОБАВЛЯТЬ НОВЫЕ */
+/* ПАРЫ */
 
 const daryaAndVanya = {
   name: "Дарья Святая + Ваня",
@@ -496,9 +527,10 @@ const regular = [
 
 /* СОЗДАНИЕ КАРТОЧЕК */
 
-function makeCard(item) {
+function makeCard(item, isSlide = false) {
   const card = document.createElement("article");
-  card.className = "card";
+
+  card.className = isSlide ? "card slide" : "card";
 
   const img = document.createElement("img");
   img.className = "art";
@@ -536,7 +568,7 @@ featured.forEach(item => {
   featuredContainer.appendChild(makeCard(item));
 });
 
-/* ВНЕШНЯЯ КАРУСЕЛЬ */
+/* КАРУСЕЛЬ НОМИНАЦИЙ */
 
 const track = document.getElementById("regularTrack");
 const counter = document.getElementById("counter");
@@ -547,7 +579,7 @@ const next = document.getElementById("next");
 let slideIndex = 0;
 
 regular.forEach(item => {
-  track.appendChild(makeCard(item));
+  track.appendChild(makeCard(item, true));
 });
 
 regular.forEach((item, index) => {
@@ -565,7 +597,7 @@ regular.forEach((item, index) => {
 function showSlide(index) {
   slideIndex = Math.max(0, Math.min(index, regular.length - 1));
 
-  track.style.transform = `translateX(-${slideIndex * 100}%)`;
+  track.style.transform = `translate3d(-${slideIndex * 100}%, 0, 0)`;
 
   counter.textContent = `${slideIndex + 1} / ${regular.length}`;
 
@@ -582,23 +614,26 @@ next.addEventListener("click", () => showSlide(slideIndex + 1));
 
 showSlide(0);
 
-/* СВАЙП ВНЕШНЕЙ КАРУСЕЛИ */
+/* СВАЙП КАРУСЕЛИ НОМИНАЦИЙ */
 
-let outerTouchStart = 0;
+let outerTouchStartX = 0;
+let outerTouchStartY = 0;
 
 track.addEventListener("touchstart", event => {
-  outerTouchStart = event.changedTouches[0].clientX;
+  outerTouchStartX = event.touches[0].clientX;
+  outerTouchStartY = event.touches[0].clientY;
 }, { passive: true });
 
 track.addEventListener("touchend", event => {
-  const difference = event.changedTouches[0].clientX - outerTouchStart;
+  const dx = event.changedTouches[0].clientX - outerTouchStartX;
+  const dy = event.changedTouches[0].clientY - outerTouchStartY;
 
-  if (Math.abs(difference) > 50) {
-    showSlide(slideIndex + (difference < 0 ? 1 : -1));
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    showSlide(slideIndex + (dx < 0 ? 1 : -1));
   }
 }, { passive: true });
 
-/* ВНУТРЕННЯЯ КАРУСЕЛЬ УЧАСТНИКОВ */
+/* ОКНО УЧАСТНИКОВ */
 
 const modal = document.getElementById("modal");
 const modalHeading = document.getElementById("modalHeading");
@@ -617,7 +652,6 @@ function openParticipants(item) {
 
   modalHeading.textContent = item.name.toUpperCase();
   modal.classList.add("open");
-
   document.body.style.overflow = "hidden";
 
   renderParticipant();
@@ -631,7 +665,8 @@ function renderParticipant() {
 
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Номинанты пока не добавлены. Скоро здесь появятся участники!";
+    empty.textContent =
+      "Номинанты пока не добавлены. Скоро здесь появятся участники!";
 
     participantContent.appendChild(empty);
     return;
@@ -639,11 +674,8 @@ function renderParticipant() {
 
   const person = currentParticipants[participantIndex];
 
-  if (currentParticipants.length > 1) {
-    participantControls.style.display = "flex";
-  } else {
-    participantControls.style.display = "none";
-  }
+  participantControls.style.display =
+    currentParticipants.length > 1 ? "flex" : "none";
 
   /* УЧАСТНИК С ФОТО */
 
@@ -654,6 +686,13 @@ function renderParticipant() {
     photo.alt = person.name;
 
     participantContent.appendChild(photo);
+
+    const name = document.createElement("div");
+    name.className = "participant-name";
+    name.textContent = person.name;
+
+    participantContent.appendChild(name);
+
   } else {
     /* ПАРА БЕЗ ФОТО */
 
@@ -664,12 +703,6 @@ function renderParticipant() {
     participantContent.appendChild(pair);
   }
 
-  const name = document.createElement("div");
-  name.className = "participant-name";
-  name.textContent = person.name;
-
-  participantContent.appendChild(name);
-
   if (person.description) {
     const description = document.createElement("div");
     description.className = "participant-description";
@@ -677,7 +710,7 @@ function renderParticipant() {
     participantContent.appendChild(description);
   }
 
-  /* СОЦИАЛЬНЫЕ ССЫЛКИ */
+  /* СОЦСЕТИ */
 
   const links = document.createElement("div");
   links.className = "participant-links";
@@ -733,20 +766,22 @@ participantNext.addEventListener("click", () => {
   showParticipant(participantIndex + 1);
 });
 
-/* СВАЙП ВНУТРИ ОКНА УЧАСТНИКОВ */
+/* СВАЙП УЧАСТНИКОВ */
 
-let participantTouchStart = 0;
+let participantTouchStartX = 0;
+let participantTouchStartY = 0;
 
 participantContent.addEventListener("touchstart", event => {
-  participantTouchStart = event.changedTouches[0].clientX;
+  participantTouchStartX = event.touches[0].clientX;
+  participantTouchStartY = event.touches[0].clientY;
 }, { passive: true });
 
 participantContent.addEventListener("touchend", event => {
-  const difference =
-    event.changedTouches[0].clientX - participantTouchStart;
+  const dx = event.changedTouches[0].clientX - participantTouchStartX;
+  const dy = event.changedTouches[0].clientY - participantTouchStartY;
 
-  if (Math.abs(difference) > 50) {
-    showParticipant(participantIndex + (difference < 0 ? 1 : -1));
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    showParticipant(participantIndex + (dx < 0 ? 1 : -1));
   }
 }, { passive: true });
 
