@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -69,11 +70,9 @@ footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spa
   <div class="subtitle">НОМИНАЦИИ</div>
   <div class="year">ПРЕМИЯ TLEY · 2026</div>
 </header>
-
 <main>
   <div class="section-title">ГЛАВНЫЕ НОМИНАЦИИ</div>
   <section class="featured" id="featured"></section>
-
   <div class="section-title">ОСТАЛЬНЫЕ НОМИНАЦИИ</div>
   <section>
     <div class="regular-viewport" id="regularViewport">
@@ -173,6 +172,7 @@ const people={
   },
   vanya:{
     name:"Ваня Волкин",
+    image:"IMG_8130.png",
     telegram:"https://t.me/shishkavosemvosem",
     tiktok:"https://www.tiktok.com/@vlada_kontu1"
   },
@@ -183,7 +183,7 @@ const people={
     tiktok:"https://www.tiktok.com/@rtytt666"
   },
   shshshina:{
-    name:"Шшшина",
+    name:"Шишка",
     image:"IMG_6218.png",
     telegram:"https://t.me/sh1nagoddess",
     tiktok:"https://www.tiktok.com/@sh1n4g0dd3s"
@@ -553,7 +553,6 @@ function showParticipant(index){
 
   participantPrev.style.opacity=
     participantIndex===0?".4":"1";
-
   participantNext.style.opacity=
     participantIndex===currentParticipants.length-1?".4":"1";
 }
