@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -55,7 +54,12 @@ footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spa
 .participant-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:15px}
 .participant-counter{min-width:55px;text-align:center;color:#c6b8d2;font-size:12px}
 .empty-message{padding:30px 12px;color:#c9b9d8;text-align:center;line-height:1.6;font-size:13px}
-@media(max-width:380px){.page{padding-left:12px;padding-right:12px}.featured{gap:8px}.nomination{padding:9px}.nomination h3{font-size:10px}}
+@media(max-width:380px){
+.page{padding-left:12px;padding-right:12px}
+.featured{gap:8px}
+.nomination{padding:9px}
+.nomination h3{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -77,7 +81,7 @@ footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spa
     </div>
     <div class="carousel-controls">
       <button class="arrow" id="prev" aria-label="Назад">‹</button>
-      <div class="counter" id="counter">1 / 7</div>
+      <div class="counter" id="counter"></div>
       <button class="arrow" id="next" aria-label="Вперёд">›</button>
     </div>
     <div class="dots" id="dots"></div>
@@ -107,49 +111,179 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 
 const people={
-  dasha:{name:"Даша Святая",image:"5372.png",telegram:"https://t.me/sv33taya",tiktok:"https://www.tiktok.com/@dasmeow"},
-  keri:{name:"Кери",image:"IMG_6854.png",telegram:"https://t.me/keri_llol",tiktok:"https://www.tiktok.com/@askakinn1235"},
-  lunami:{name:"Лунами",image:"lunami.png",telegram:"https://t.me/lunamixd",tiktok:"https://www.tiktok.com/@lunamixd"},
-  tofikins:{name:"Тофикинс",image:"4ddc361b-4fc1-40cf-bb50-fd19449a0339.png",telegram:"https://t.me/tofikinss",tiktok:"https://www.tiktok.com/@tofikinss"},
-  vims:{name:"Вимз"},
-  lina:{name:"Лина Квазар"},
-  vertix:{name:"Вертикс"},
-  krevli:{name:"Крэвл Ви"},
-  underwater:{name:"Подводная хурма"},
-  azure:{name:"Азур"},
-  vova:{name:"Вова Шишка"},
-  mercury:{name:"Ртуть"},
-  shshshina:{name:"Шшшина"},
-  ntk:{name:"NTK-Паредурок",image:"IMG_4147.png",telegram:"https://t.me/ato_ntk_i",tiktok:"https://www.tiktok.com/@ntk_paredyrok"},
-  chizhik:{name:"Чижик"},
-  volkin:{name:"Волкин"},
-  kalenka:{name:"Каленка2007"},
-  montana:{name:"Монтана Мамонтёнок"},
-  thkvek:{name:"Тхквек"},
-  shushka:{name:"Шушка"},
-  plaksa:{name:"Плакса"},
-  niksi:{name:"Никси"},
-  lizkor:{name:"Лизкор"},
-  hisa:{name:"Хиса"},
-  uporotaya:{name:"Упоротая"},
-  skrepyshova:{name:"Скрепышова"}
+  dasha:{
+    name:"Даша Святая",
+    image:"5372.png",
+    telegram:"https://t.me/sv33taya",
+    tiktok:"https://www.tiktok.com/@dasmeow"
+  },
+  keri:{
+    name:"Кери",
+    image:"IMG_6854.png",
+    telegram:"https://t.me/keri_llol",
+    tiktok:"https://www.tiktok.com/@askakinn1235"
+  },
+  lunami:{
+    name:"Лунами",
+    image:"lunami.png",
+    telegram:"https://t.me/lunamixd",
+    tiktok:"https://www.tiktok.com/@lunamixd"
+  },
+  tofikins:{
+    name:"Тофикинс",
+    image:"4ddc361b-4fc1-40cf-bb50-fd19449a0339.png",
+    telegram:"https://t.me/tofikinss",
+    tiktok:"https://www.tiktok.com/@tofikinss"
+  },
+  vims:{
+    name:"Вимз",
+    image:"IMG_4151.png",
+    telegram:"https://t.me/VVIMZXX",
+    tiktok:"https://www.tiktok.com/@miv4nnn"
+  },
+  lina:{
+    name:"Лина Квазар",
+    image:"IMG_4146.png",
+    telegram:"https://t.me/l1nnaz",
+    tiktok:"https://www.tiktok.com/@l1nnazzzz"
+  },
+  vertix:{
+    name:"Вертикс",
+    image:"IMG_6220.png",
+    telegram:"https://t.me/wrt11xc",
+    tiktok:"https://www.tiktok.com/@wert11iixxx"
+  },
+  krevli:{
+    name:"Крэвл Ви",
+    image:"IMG_4152.png",
+    telegram:"https://t.me/cupsew",
+    tiktok:"https://www.tiktok.com/@crawleewe"
+  },
+  underwater:{
+    name:"Подводная хурма",
+    image:"c1e630fc-b6f1-4961-b0c9-400bdf6dc057.png",
+    telegram:"https://t.me/podvodnahurma",
+    tiktok:"https://www.tiktok.com/@podvodnihurmaa"
+  },
+  azure:{
+    name:"Азур",
+    image:"IMG_4149.png",
+    telegram:"https://t.me/azzzurreee_life",
+    tiktok:"https://www.tiktok.com/@azzzurreee"
+  },
+  vanya:{
+    name:"Ваня Волкин",
+    telegram:"https://t.me/shishkavosemvosem",
+    tiktok:"https://www.tiktok.com/@vlada_kontu1"
+  },
+  mercury:{
+    name:"Ртуть",
+    image:"IMG_6221.png",
+    telegram:"https://t.me/EGGORKREED666",
+    tiktok:"https://www.tiktok.com/@rtytt666"
+  },
+  shshshina:{
+    name:"Шшшина",
+    image:"IMG_6218.png",
+    telegram:"https://t.me/sh1nagoddess",
+    tiktok:"https://www.tiktok.com/@sh1n4g0dd3s"
+  },
+  ntk:{
+    name:"NTK-Паредурок",
+    image:"IMG_4147.png",
+    telegram:"https://t.me/ato_ntk_i",
+    tiktok:"https://www.tiktok.com/@ntk_paredyrok"
+  },
+  chizhik:{
+    name:"Чижик",
+    image:"IMG_6224.png"
+  },
+  kalenka:{
+    name:"Каленка2007",
+    image:"IMG_6226.png",
+    telegram:"https://t.me/kalenka25",
+    tiktok:"https://www.tiktok.com/@kalennk2007"
+  },
+  montana:{
+    name:"Монтана Мамонтёнок",
+    image:"IMG_4148.png",
+    telegram:"https://t.me/mmmzlffff",
+    tiktok:"https://www.tiktok.com/@zeiinii0"
+  },
+  thkvek:{
+    name:"Тхквек0",
+    image:"IMG_4145.png",
+    telegram:"https://t.me/thqwek0",
+    tiktok:"https://www.tiktok.com/@thqwek0"
+  },
+  shushka:{
+    name:"Шушка",
+    telegram:"https://t.me/shushenkass",
+    tiktok:"https://www.tiktok.com/@shuska_sekret"
+  },
+  plaksa:{
+    name:"Плакса",
+    image:"IMG_4150.png",
+    telegram:"https://t.me/PLAKSAAA_XD",
+    tiktok:"https://www.tiktok.com/@realplaksa0"
+  },
+  niksi:{
+    name:"Никси",
+    image:"IMG_6216.png",
+    telegram:"https://t.me/ni_kkkksy",
+    tiktok:"https://www.tiktok.com/@niksss_yyy"
+  },
+  lizkor:{
+    name:"Лизкор",
+    telegram:"https://t.me/lizcore17",
+    tiktok:"https://www.tiktok.com/@lizcore17"
+  },
+  hisa:{
+    name:"Хиса",
+    telegram:"https://t.me/hisarnb",
+    tiktok:"https://www.tiktok.com/@hisarnb"
+  },
+  uporotaya:{
+    name:"Упоротая",
+    image:"IMG_6219.png",
+    telegram:"https://t.me/uporatayy",
+    tiktok:"https://www.tiktok.com/@uporatay"
+  },
+  skrepyshova:{
+    name:"Скрепышова",
+    image:"IMG_4144.png",
+    telegram:"https://t.me/zxcskrepish",
+    tiktok:"https://www.tiktok.com/@skr.rave"
+  }
 };
 
-function pair(name){return {name:name,isPair:true};}
+function pair(name){
+  return {name:name,isPair:true};
+}
 
 const featured=[
   {
     title:"TLEY QUEEN",
     image:"images/tley-queen.png",
     participants:[
-      people.dasha,people.keri,people.lunami,people.vims,
-      people.lina,people.vertix,people.krevli
+      people.dasha,
+      people.keri,
+      people.lunami,
+      people.vims,
+      people.lina,
+      people.vertix,
+      people.krevli,
+      people.uporotaya
     ]
   },
   {
     title:"TLAY KING",
     image:"images/tlay-king.png",
-    participants:[people.underwater,people.azure,people.vova]
+    participants:[
+      people.underwater,
+      people.azure,
+      people.vanya
+    ]
   }
 ];
 
@@ -158,9 +292,18 @@ const regular=[
     title:"Прорыв года",
     image:"images/breakthrough-year.png",
     participants:[
-      people.dasha,people.keri,people.vims,people.lina,
-      people.vertix,people.krevli,people.mercury,people.shshshina,
-      people.ntk,people.chizhik,people.tofikins,people.volkin,
+      people.dasha,
+      people.keri,
+      people.vims,
+      people.lina,
+      people.vertix,
+      people.krevli,
+      people.mercury,
+      people.shshshina,
+      people.ntk,
+      people.chizhik,
+      people.tofikins,
+      people.vanya,
       people.lunami
     ]
   },
@@ -168,30 +311,50 @@ const regular=[
     title:"Аудитория года",
     image:"images/audience-year.png",
     participants:[
-      people.dasha,people.keri,people.vims,people.lina,
-      people.vertix,people.krevli,people.kalenka,people.montana,
-      people.chizhik,people.tofikins,people.volkin,people.lunami
+      people.dasha,
+      people.keri,
+      people.vims,
+      people.lina,
+      people.vertix,
+      people.krevli,
+      people.kalenka,
+      people.montana,
+      people.chizhik,
+      people.tofikins,
+      people.vanya,
+      people.lunami
     ]
   },
   {
     title:"Стример года",
     image:"images/irl-streamer.png",
     participants:[
-      people.vertix,people.ntk,people.chizhik,people.keri,
-      people.azure,people.thkvek,people.shushka
+      people.vertix,
+      people.ntk,
+      people.chizhik,
+      people.keri,
+      people.azure,
+      people.thkvek,
+      people.shushka
     ]
   },
   {
     title:"Хейт года",
     image:"images/hate-year.png",
     participants:[
-      people.chizhik,people.plaksa,people.montana,people.krevli
+      people.chizhik,
+      people.plaksa,
+      people.montana,
+      people.krevli
     ]
   },
   {
     title:"Трендеры",
     image:"images/trend-year.png",
-    participants:[people.vims,people.niksi]
+    participants:[
+      people.vims,
+      people.niksi
+    ]
   },
   {
     title:"Пары года",
@@ -201,16 +364,7 @@ const regular=[
       pair("Киттик / её парень"),
       pair("Скрепышова / её парень"),
       pair("Микки / Хурма"),
-      pair("Дишка ХФ / её парень"),
-      pair("Нищета / РПГшка")
-    ]
-  },
-  {
-    title:"Фанаты лиды",
-    image:"images/collab-year.png",
-    participants:[
-      people.thkvek,people.vims,people.lizkor,
-      people.hisa,people.uporotaya,people.skrepyshova
+      pair("Дишка ХФ / её парень")
     ]
   }
 ];
@@ -249,21 +403,30 @@ function createCard(item,isSlide){
   return card;
 }
 
-featured.forEach(item=>featuredContainer.appendChild(createCard(item,false)));
-regular.forEach(item=>regularTrack.appendChild(createCard(item,true)));
+featured.forEach(item=>{
+  featuredContainer.appendChild(createCard(item,false));
+});
+
+regular.forEach(item=>{
+  regularTrack.appendChild(createCard(item,true));
+});
 
 const counter=document.getElementById("counter");
 const dotsContainer=document.getElementById("dots");
 const prev=document.getElementById("prev");
 const next=document.getElementById("next");
 const slideCount=regular.length;
+
 let slideIndex=0;
 let startX=0;
 let startY=0;
 
 function showSlide(index){
   slideIndex=Math.max(0,Math.min(index,slideCount-1));
-  regularTrack.style.transform="translate3d(-"+slideIndex*100+"%,0,0)";
+
+  regularTrack.style.transform=
+    "translate3d(-"+slideIndex*100+"%,0,0)";
+
   counter.textContent=(slideIndex+1)+" / "+slideCount;
 
   Array.from(dotsContainer.children).forEach((dot,i)=>{
@@ -287,6 +450,7 @@ prev.addEventListener("click",()=>showSlide(slideIndex-1));
 next.addEventListener("click",()=>showSlide(slideIndex+1));
 
 const regularViewport=document.getElementById("regularViewport");
+
 regularViewport.addEventListener("touchstart",e=>{
   if(!e.touches.length)return;
   startX=e.touches[0].clientX;
@@ -295,8 +459,10 @@ regularViewport.addEventListener("touchstart",e=>{
 
 regularViewport.addEventListener("touchend",e=>{
   if(!e.changedTouches.length)return;
+
   const dx=e.changedTouches[0].clientX-startX;
   const dy=e.changedTouches[0].clientY-startY;
+
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
     showSlide(slideIndex+(dx<0?1:-1));
   }
@@ -364,18 +530,32 @@ function renderParticipant(person){
     links.appendChild(a);
   }
 
-  if(links.children.length)card.appendChild(links);
+  if(links.children.length){
+    card.appendChild(links);
+  }
+
   return card;
 }
 
 function showParticipant(index){
   if(!participantTrack||!currentParticipants.length)return;
 
-  participantIndex=Math.max(0,Math.min(index,currentParticipants.length-1));
-  participantTrack.style.transform="translate3d(-"+participantIndex*100+"%,0,0)";
-  participantCounter.textContent=(participantIndex+1)+" / "+currentParticipants.length;
-  participantPrev.style.opacity=participantIndex===0?".4":"1";
-  participantNext.style.opacity=participantIndex===currentParticipants.length-1?".4":"1";
+  participantIndex=Math.max(
+    0,
+    Math.min(index,currentParticipants.length-1)
+  );
+
+  participantTrack.style.transform=
+    "translate3d(-"+participantIndex*100+"%,0,0)";
+
+  participantCounter.textContent=
+    (participantIndex+1)+" / "+currentParticipants.length;
+
+  participantPrev.style.opacity=
+    participantIndex===0?".4":"1";
+
+  participantNext.style.opacity=
+    participantIndex===currentParticipants.length-1?".4":"1";
 }
 
 function openParticipants(item){
@@ -407,7 +587,9 @@ function openParticipants(item){
 
     viewport.appendChild(participantTrack);
     participantsArea.appendChild(viewport);
-    participantControls.style.display=currentParticipants.length>1?"flex":"none";
+
+    participantControls.style.display=
+      currentParticipants.length>1?"flex":"none";
 
     viewport.addEventListener("touchstart",e=>{
       if(!e.touches.length)return;
@@ -417,8 +599,10 @@ function openParticipants(item){
 
     viewport.addEventListener("touchend",e=>{
       if(!e.changedTouches.length)return;
+
       const dx=e.changedTouches[0].clientX-participantStartX;
       const dy=e.changedTouches[0].clientY-participantStartY;
+
       if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
         showParticipant(participantIndex+(dx<0?1:-1));
       }
@@ -437,17 +621,26 @@ function closeModal(){
 }
 
 closeModalButton.addEventListener("click",closeModal);
+
 modal.addEventListener("click",e=>{
   if(e.target===modal)closeModal();
 });
+
 modalContent.addEventListener("click",e=>e.stopPropagation());
 
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();
+  if(e.key==="Escape"&&modal.classList.contains("open")){
+    closeModal();
+  }
 });
 
-participantPrev.addEventListener("click",()=>showParticipant(participantIndex-1));
-participantNext.addEventListener("click",()=>showParticipant(participantIndex+1));
+participantPrev.addEventListener("click",()=>{
+  showParticipant(participantIndex-1);
+});
+
+participantNext.addEventListener("click",()=>{
+  showParticipant(participantIndex+1);
+});
 
 })();
 </script>
