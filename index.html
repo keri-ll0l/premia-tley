@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#08060c">
 <title>TLEY AWARDS · 2026</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#ff8bd8;--purple:#b98cff;--border:rgba(255,255,255,.13)}
@@ -39,7 +38,6 @@ header{text-align:center;margin-bottom:38px}
 .dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#62566b;cursor:pointer}
 .dot.active{width:20px;border-radius:8px;background:var(--pink)}
 footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spacing:2px}
-
 .modal{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .modal.open{display:flex}
 .modal-content{position:relative;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;padding:24px 18px;border:1px solid rgba(255,255,255,.15);border-radius:23px;background:linear-gradient(145deg,#21152b,#100c17 75%);box-shadow:0 20px 80px rgba(0,0,0,.5)}
@@ -60,7 +58,6 @@ footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spa
 @media(max-width:380px){.page{padding-left:12px;padding-right:12px}.featured{gap:8px}.nomination{padding:9px}.nomination h3{font-size:10px}}
 </style>
 </head>
-
 <body>
 <div class="page">
 <header>
@@ -109,12 +106,11 @@ footer{margin-top:50px;text-align:center;color:#766b80;font-size:10px;letter-spa
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-/* УЧАСТНИКИ */
-
 const people={
   dasha:{name:"Даша Святая",image:"5372.png",telegram:"https://t.me/sv33taya",tiktok:"https://www.tiktok.com/@dasmeow"},
   keri:{name:"Кери",image:"IMG_6854.png",telegram:"https://t.me/keri_llol",tiktok:"https://www.tiktok.com/@askakinn1235"},
-  lunami:{name:"Лунами"},
+  lunami:{name:"Лунами",image:"lunami.png",telegram:"https://t.me/lunamixd",tiktok:"https://www.tiktok.com/@lunamixd"},
+  tofikins:{name:"Тофикинс",image:"4ddc361b-4fc1-40cf-bb50-fd19449a0339.png",telegram:"https://t.me/tofikinss",tiktok:"https://www.tiktok.com/@tofikinss"},
   vims:{name:"Вимз"},
   lina:{name:"Лина Квазар"},
   vertix:{name:"Вертикс"},
@@ -124,14 +120,8 @@ const people={
   vova:{name:"Вова Шишка"},
   mercury:{name:"Ртуть"},
   shshshina:{name:"Шшшина"},
-  ntk:{
-    name:"NTK-Паредурок",
-    image:"IMG_4147.png",
-    telegram:"https://t.me/ato_ntk_i",
-    tiktok:"https://www.tiktok.com/@ntk_paredyrok"
-  },
+  ntk:{name:"NTK-Паредурок",image:"IMG_4147.png",telegram:"https://t.me/ato_ntk_i",tiktok:"https://www.tiktok.com/@ntk_paredyrok"},
   chizhik:{name:"Чижик"},
-  eva:{name:"Ева Тофи"},
   volkin:{name:"Волкин"},
   kalenka:{name:"Каленка2007"},
   montana:{name:"Монтана Мамонтёнок"},
@@ -145,11 +135,7 @@ const people={
   skrepyshova:{name:"Скрепышова"}
 };
 
-function pair(name){
-  return {name:name,isPair:true};
-}
-
-/* ГЛАВНЫЕ НОМИНАЦИИ */
+function pair(name){return {name:name,isPair:true};}
 
 const featured=[
   {
@@ -163,13 +149,9 @@ const featured=[
   {
     title:"TLAY KING",
     image:"images/tlay-king.png",
-    participants:[
-      people.underwater,people.azure,people.vova
-    ]
+    participants:[people.underwater,people.azure,people.vova]
   }
 ];
-
-/* ОСТАЛЬНЫЕ НОМИНАЦИИ */
 
 const regular=[
   {
@@ -178,7 +160,8 @@ const regular=[
     participants:[
       people.dasha,people.keri,people.vims,people.lina,
       people.vertix,people.krevli,people.mercury,people.shshshina,
-      people.ntk,people.chizhik,people.eva,people.volkin
+      people.ntk,people.chizhik,people.tofikins,people.volkin,
+      people.lunami
     ]
   },
   {
@@ -187,7 +170,7 @@ const regular=[
     participants:[
       people.dasha,people.keri,people.vims,people.lina,
       people.vertix,people.krevli,people.kalenka,people.montana,
-      people.chizhik,people.eva,people.volkin
+      people.chizhik,people.tofikins,people.volkin,people.lunami
     ]
   },
   {
@@ -208,9 +191,7 @@ const regular=[
   {
     title:"Трендеры",
     image:"images/trend-year.png",
-    participants:[
-      people.vims,people.niksi
-    ]
+    participants:[people.vims,people.niksi]
   },
   {
     title:"Пары года",
@@ -233,8 +214,6 @@ const regular=[
     ]
   }
 ];
-
-/* КАРТОЧКИ НОМИНАЦИЙ */
 
 const featuredContainer=document.getElementById("featured");
 const regularTrack=document.getElementById("regularTrack");
@@ -272,8 +251,6 @@ function createCard(item,isSlide){
 
 featured.forEach(item=>featuredContainer.appendChild(createCard(item,false)));
 regular.forEach(item=>regularTrack.appendChild(createCard(item,true)));
-
-/* ВНЕШНЯЯ КАРУСЕЛЬ */
 
 const counter=document.getElementById("counter");
 const dotsContainer=document.getElementById("dots");
@@ -326,8 +303,6 @@ regularViewport.addEventListener("touchend",e=>{
 },{passive:true});
 
 showSlide(0);
-
-/* ОКНО УЧАСТНИКОВ */
 
 const modal=document.getElementById("voteModal");
 const modalContent=document.getElementById("modalContent");
@@ -397,15 +372,10 @@ function showParticipant(index){
   if(!participantTrack||!currentParticipants.length)return;
 
   participantIndex=Math.max(0,Math.min(index,currentParticipants.length-1));
-  participantTrack.style.transform=
-    "translate3d(-"+participantIndex*100+"%,0,0)";
-
-  participantCounter.textContent=
-    (participantIndex+1)+" / "+currentParticipants.length;
-
+  participantTrack.style.transform="translate3d(-"+participantIndex*100+"%,0,0)";
+  participantCounter.textContent=(participantIndex+1)+" / "+currentParticipants.length;
   participantPrev.style.opacity=participantIndex===0?".4":"1";
-  participantNext.style.opacity=
-    participantIndex===currentParticipants.length-1?".4":"1";
+  participantNext.style.opacity=participantIndex===currentParticipants.length-1?".4":"1";
 }
 
 function openParticipants(item){
@@ -437,9 +407,7 @@ function openParticipants(item){
 
     viewport.appendChild(participantTrack);
     participantsArea.appendChild(viewport);
-
-    participantControls.style.display=
-      currentParticipants.length>1?"flex":"none";
+    participantControls.style.display=currentParticipants.length>1?"flex":"none";
 
     viewport.addEventListener("touchstart",e=>{
       if(!e.touches.length)return;
