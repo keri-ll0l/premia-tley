@@ -6,721 +6,771 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08060c">
 <title>Премия TLEY</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
- --pink:#ff8bd8;
- --purple:#b98cff;
- --muted:#b9a9c2;
+* {
+  box-sizing: border-box;
 }
 
-body{
- margin:0;
- min-height:100vh;
- color:#fff;
- background:
- radial-gradient(ellipse at 50% -10%,#4a2057 0%,transparent 42%),
- radial-gradient(ellipse at 5% 45%,#24102f 0%,transparent 35%),
- #08060c;
- font-family:Arial,sans-serif;
+:root {
+  --pink: #ff8bd8;
+  --purple: #b98cff;
+  --bg: #08060c;
+  --card: rgba(255,255,255,.055);
+  --border: rgba(255,255,255,.12);
 }
 
-body.modal-open{overflow:hidden}
-
-header{
- height:76px;
- display:flex;
- align-items:center;
- justify-content:center;
- border-bottom:1px solid #57315d80;
- background:#09070dcc;
- backdrop-filter:blur(14px);
- position:sticky;
- top:0;
- z-index:5;
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(160,70,200,.22), transparent 38%),
+    radial-gradient(ellipse at 90% 30%, rgba(255,90,190,.13), transparent 35%),
+    var(--bg);
 }
 
-.logo{
- font-size:22px;
- font-weight:900;
- letter-spacing:7px;
- background:linear-gradient(90deg,var(--pink),var(--purple));
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+button {
+  font: inherit;
 }
 
-main{
- max-width:1200px;
- margin:auto;
- padding:52px 24px 90px;
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+  padding: 35px 0 70px;
 }
 
-.intro{
- text-align:center;
- margin:0 0 58px;
+.header {
+  text-align: center;
+  margin-bottom: 42px;
 }
 
-.intro h1{
- margin:0;
- font-family:Georgia,serif;
- font-size:clamp(42px,8vw,82px);
- letter-spacing:5px;
- background:linear-gradient(90deg,#ff9ddd,#c5a0ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.logo {
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  margin-bottom: 14px;
 }
 
-.intro p{
- color:#c3b2ca;
- font-size:12px;
- letter-spacing:5px;
- margin:14px 0 0;
+h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin: 0;
+  letter-spacing: 3px;
+  font-weight: 950;
 }
 
-.section-title{
- text-align:center;
- margin:0 0 24px;
- font-size:13px;
- letter-spacing:4px;
- color:#e9c6f2;
- font-weight:800;
+.subtitle {
+  color: #b9a9c5;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-top: 15px;
 }
 
-.featured-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:26px;
- margin-bottom:62px;
+.section-title {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #cbb4db;
+  margin: 35px 0 18px;
 }
 
-.card{
- position:relative;
- isolation:isolate;
- overflow:hidden;
- text-align:center;
- border:1px solid #a56bb55c;
- border-radius:24px;
- background:
- radial-gradient(ellipse at 50% 18%,#6c32775c,transparent 62%),
- linear-gradient(145deg,#21152b,#100b16 72%);
- box-shadow:0 18px 55px #0008,inset 0 1px #ffffff13;
- padding:24px 20px 27px;
- min-width:0;
+.featured {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.card:before{
- content:"";
- position:absolute;
- z-index:-1;
- width:230px;
- height:230px;
- left:50%;
- top:-125px;
- transform:translateX(-50%);
- border-radius:50%;
- background:#e879ff30;
- filter:blur(55px);
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
 }
 
-.featured-card{
- min-height:500px;
- padding:24px 20px 30px;
- border-color:#dc8be78a;
- background:
- radial-gradient(ellipse at 50% 25%,#8b3d9466,transparent 65%),
- linear-gradient(145deg,#29152f,#100b17);
+.art {
+  width: 100%;
+  height: 340px;
+  display: block;
+  object-fit: cover;
+  background: linear-gradient(135deg,#25122f,#130d20);
 }
 
-.art{
- width:100%;
- height:210px;
- object-fit:contain;
- display:block;
- margin:0 auto 10px;
- filter:drop-shadow(0 10px 22px #bd6bff38);
+.card-content {
+  padding: 20px;
 }
 
-.featured-card .art{
- height:340px;
- margin-bottom:2px;
+.card h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  letter-spacing: 1px;
 }
 
-.card h2{
- margin:8px 0 10px;
- color:#f4c9ff;
- font-family:Georgia,serif;
- font-size:clamp(21px,3vw,30px);
- letter-spacing:1.5px;
- text-transform:uppercase;
+.card p {
+  color: #b9acbf;
+  font-size: 13px;
+  margin: 0 0 20px;
 }
 
-.featured-card h2{
- font-size:clamp(27px,4vw,38px);
- background:linear-gradient(90deg,#ffb3e6,#d6b5ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.vote {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 15px;
+  color: #160c1b;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: linear-gradient(100deg,var(--pink),var(--purple));
+  transition: .2s;
 }
 
-.card p{
- color:var(--muted);
- font-size:13px;
- margin:0 0 20px;
+.vote:active {
+  transform: scale(.97);
 }
 
-.vote{
- border:1px solid #efadf4;
- border-radius:8px;
- padding:13px 25px;
- background:linear-gradient(100deg,#c13c9b,#7945c4);
- color:white;
- font-weight:800;
- font-size:12px;
- letter-spacing:1.5px;
- cursor:pointer;
- box-shadow:0 0 22px #bd42d933;
- transition:transform .2s,box-shadow .2s;
+.regular-wrap {
+  position: relative;
 }
 
-.vote:hover{
- transform:translateY(-2px);
- box-shadow:0 0 30px #df70ff77;
+.regular-viewport {
+  overflow: hidden;
+  border-radius: 24px;
 }
 
-.vote:active{transform:scale(.97)}
-
-.carousel-wrap{
- max-width:760px;
- margin:0 auto;
+.regular-track {
+  display: flex;
+  transition: transform .35s ease;
 }
 
-.carousel{
- position:relative;
- overflow:hidden;
- border-radius:26px;
+.slide {
+  min-width: 100%;
 }
 
-.slide{
- display:none;
- min-height:430px;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- padding:24px 20px 30px;
- transition:opacity .25s,transform .25s;
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
 }
 
-.slide.active{
- display:flex;
- animation:slideIn .32s ease both;
+.arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.07);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
 }
 
-@keyframes slideIn{
- from{opacity:0;transform:translateX(22px)}
- to{opacity:1;transform:translateX(0)}
+.arrow:disabled {
+  opacity: .25;
+  cursor: default;
 }
 
-.slide .art{
- height:245px;
- margin-bottom:10px;
+.counter {
+  color: #c6b5d0;
+  font-size: 13px;
+  letter-spacing: 2px;
 }
 
-.slide h2{
- font-size:clamp(23px,4vw,32px);
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
 }
 
-.carousel-controls{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:24px;
- margin-top:18px;
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #57465f;
+  border: none;
+  padding: 0;
 }
 
-.arrow{
- width:48px;
- height:48px;
- border-radius:50%;
- border:1px solid #d99be8;
- background:linear-gradient(135deg,#42214f,#1a1023);
- color:#fff;
- font-size:25px;
- cursor:pointer;
- box-shadow:0 0 20px #b54dd933;
- transition:.2s;
+.dot.active {
+  background: var(--pink);
+  width: 22px;
+  border-radius: 10px;
 }
 
-.arrow:hover{
- background:linear-gradient(135deg,#873d8d,#58378e);
- transform:scale(1.06);
+/* ОКНО УЧАСТНИКОВ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(12px);
 }
 
-.arrow:disabled{
- opacity:.35;
- cursor:not-allowed;
- transform:none;
+.modal.open {
+  display: flex;
 }
 
-.counter{
- min-width:54px;
- text-align:center;
- color:#e9c6f2;
- font-size:14px;
- letter-spacing:2px;
+.modal-box {
+  position: relative;
+  width: min(520px,100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 25px;
+  background: linear-gradient(145deg,#21142b,#100c17);
+  padding: 25px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.6);
 }
 
-.dots{
- display:flex;
- justify-content:center;
- gap:8px;
- margin-top:16px;
+.close {
+  position: absolute;
+  right: 16px;
+  top: 13px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 2;
 }
 
-.dot{
- width:7px;
- height:7px;
- border-radius:50%;
- border:0;
- padding:0;
- background:#6b5876;
- cursor:pointer;
+.modal-heading {
+  text-align: center;
+  font-size: 12px;
+  color: var(--pink);
+  letter-spacing: 4px;
+  margin: 8px 35px 22px;
 }
 
-.dot.active{
- width:22px;
- border-radius:8px;
- background:linear-gradient(90deg,var(--pink),var(--purple));
+.participant-photo {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  background: linear-gradient(135deg,#281633,#130e1c);
 }
 
-/* ОКНО НОМИНАНТОВ */
-
-.modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:20;
- padding:20px;
- background:#050309dd;
- backdrop-filter:blur(12px);
- align-items:center;
- justify-content:center;
+.participant-name {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 900;
+  margin: 20px 0;
 }
 
-.modal.open{display:flex}
-
-.modal-content{
- width:100%;
- max-width:760px;
- max-height:85vh;
- overflow-y:auto;
- position:relative;
- padding:30px 24px;
- border:1px solid #bd79d68a;
- border-radius:24px;
- background:
- radial-gradient(ellipse at 50% 0%,#71347a55,transparent 65%),
- linear-gradient(145deg,#24152d,#100b17);
- box-shadow:0 20px 80px #000b;
- text-align:center;
+.participant-description {
+  text-align: center;
+  color: #c2b2ca;
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 20px;
 }
 
-.modal-close{
- position:absolute;
- top:13px;
- right:17px;
- width:38px;
- height:38px;
- border:1px solid #a56bb55c;
- border-radius:50%;
- background:#ffffff0b;
- color:white;
- font-size:25px;
- cursor:pointer;
+.participant-links {
+  display: flex;
+  gap: 10px;
 }
 
-.modal-title{
- margin:5px 35px 10px;
- font-family:Georgia,serif;
- font-size:clamp(25px,5vw,38px);
- background:linear-gradient(90deg,#ffb3e6,#d6b5ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.social-link {
+  flex: 1;
+  text-align: center;
+  padding: 13px 8px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  background: rgba(255,255,255,.09);
+  border: 1px solid var(--border);
 }
 
-.modal-subtitle{
- color:var(--muted);
- font-size:13px;
- margin:0 0 25px;
+.social-link:hover {
+  background: rgba(255,139,216,.18);
 }
 
-.participants-list{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:18px;
+.participant-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
 }
 
-.participant{
- padding:16px;
- border:1px solid #a56bb55c;
- border-radius:18px;
- background:#ffffff08;
+.participant-counter {
+  color: #cbb8d6;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-.participant-photo{
- width:100%;
- height:260px;
- object-fit:cover;
- object-position:center;
- border-radius:13px;
- display:block;
- margin:0 auto 14px;
+.empty {
+  text-align: center;
+  color: #b9a9c5;
+  padding: 50px 10px;
+  line-height: 1.7;
 }
 
-.participant h3{
- color:#f4c9ff;
- margin:8px 0 13px;
- font-size:19px;
+.pair-name {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.4;
+  padding: 55px 10px;
+  background: linear-gradient(135deg,rgba(255,139,216,.12),rgba(185,140,255,.12));
+  border: 1px solid var(--border);
+  border-radius: 18px;
 }
 
-.participant-links{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
-}
+@media(max-width:650px) {
+  .container {
+    padding-top: 25px;
+  }
 
-.participant-links a{
- display:inline-block;
- color:#ff9ddd;
- text-decoration:none;
- font-size:14px;
- padding:9px 18px;
- border:1px solid #b66cae88;
- border-radius:8px;
-}
+  .featured {
+    grid-template-columns: 1fr;
+  }
 
-.participant-links a:hover{
- background:#c13c9b33;
-}
+  .art {
+    height: 310px;
+  }
 
-.empty-message{
- color:var(--muted);
- padding:25px 10px;
-}
+  .modal-box {
+    padding: 20px;
+  }
 
-@media(max-width:650px){
- main{padding:38px 14px 60px}
+  .participant-photo {
+    height: 330px;
+  }
 
- .intro{margin-bottom:43px}
-
- .featured-grid{
-  grid-template-columns:1fr;
-  gap:19px;
-  margin-bottom:48px;
- }
-
- .featured-card{min-height:450px}
- .featured-card .art{height:310px}
- .art{height:205px}
-
- .slide{
-  min-height:390px;
-  padding:20px 14px 25px;
- }
-
- .slide .art{height:220px}
- .carousel-controls{gap:18px}
-
- .modal{padding:10px}
-
- .modal-content{
-  padding:28px 15px;
-  max-height:90vh;
- }
-
- .participants-list{
-  grid-template-columns:1fr;
-  max-width:340px;
-  margin:auto;
- }
-
- .participant-photo{height:280px}
-}
-
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation:none!important;
-  transition:none!important;
- }
+  .card h2 {
+    font-size: 20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">TLEY AWARDS</div>
-</header>
+<div class="container">
 
-<main>
+  <header class="header">
+    <div class="logo">TLEY AWARDS</div>
+    <h1>НОМИНАЦИИ</h1>
+    <div class="subtitle">ПРЕМИЯ TLEY · 2026</div>
+  </header>
 
- <section class="intro">
-  <h1>НОМИНАЦИИ</h1>
-  <p>ПРЕМИЯ TLEY · 2026</p>
- </section>
+  <div class="section-title">ГЛАВНЫЕ НОМИНАЦИИ</div>
+  <div class="featured" id="featured"></div>
 
- <h3 class="section-title">ГЛАВНЫЕ НОМИНАЦИИ</h3>
- <section class="featured-grid" id="featured"></section>
+  <div class="section-title">ОСТАЛЬНЫЕ НОМИНАЦИИ</div>
 
- <h3 class="section-title">ОСТАЛЬНЫЕ НОМИНАЦИИ</h3>
+  <div class="regular-wrap">
+    <div class="regular-viewport">
+      <div class="regular-track" id="regularTrack"></div>
+    </div>
 
- <section class="carousel-wrap">
-  <div class="carousel" id="carousel" aria-live="polite"></div>
+    <div class="carousel-controls">
+      <button class="arrow" id="prev" aria-label="Предыдущая номинация">‹</button>
+      <span class="counter" id="counter">1 / 7</span>
+      <button class="arrow" id="next" aria-label="Следующая номинация">›</button>
+    </div>
 
-  <div class="carousel-controls">
-   <button class="arrow" id="prev" aria-label="Предыдущая номинация">‹</button>
-   <span class="counter" id="counter">1 / 7</span>
-   <button class="arrow" id="next" aria-label="Следующая номинация">›</button>
+    <div class="dots" id="dots"></div>
   </div>
 
-  <div class="dots" id="dots" aria-label="Выбрать номинацию"></div>
- </section>
+</div>
 
-</main>
+<!-- ОКНО ГОЛОСОВАНИЯ -->
 
-<div class="modal" id="participantsModal" aria-hidden="true">
- <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-  <h2 class="modal-title" id="modalTitle">Номинация</h2>
-  <p class="modal-subtitle">ВЫБЕРИ НОМИНАНТА</p>
-  <div class="participants-list" id="participantsList"></div>
- </div>
+<div class="modal" id="modal">
+  <div class="modal-box">
+
+    <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+
+    <div class="modal-heading" id="modalHeading">НОМИНАНТЫ</div>
+
+    <div id="participantContent"></div>
+
+    <div class="participant-controls" id="participantControls" style="display:none">
+      <button class="arrow" id="participantPrev" aria-label="Предыдущий участник">‹</button>
+      <span class="participant-counter" id="participantCounter">1 / 2</span>
+      <button class="arrow" id="participantNext" aria-label="Следующий участник">›</button>
+    </div>
+
+  </div>
 </div>
 
 <script>
-const keri={
- name:"Кери",
- image:"IMG_6854.png",
- link:"https://www.tiktok.com/@askakinn1235",
- telegram:"https://t.me/keri_llol"
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+/* УЧАСТНИКИ */
+
+const keri = {
+  name: "Кери",
+  image: "IMG_6854.png",
+  link: "https://www.tiktok.com/@askakinn1235",
+  telegram: "https://t.me/keri_llol"
 };
 
-const featured=[
- {
-  name:"TLAY KING",
-  image:"images/tlay-king.png"
- },
- {
-  name:"TLEY QUEEN",
-  image:"images/tley-queen.png",
-  participants:[keri]
- }
+const darya = {
+  name: "Дарья Святая",
+  image: "5372.png",
+  link: "https://www.tiktok.com/@dasmeow",
+  telegram: "https://t.me/sv33taya"
+};
+
+/* ПАРЫ — МОЖНО ДОБАВЛЯТЬ НОВЫЕ */
+
+const daryaAndVanya = {
+  name: "Дарья Святая + Ваня",
+  description: "Пара / Шип года"
+};
+
+/* ГЛАВНЫЕ НОМИНАЦИИ */
+
+const featured = [
+  {
+    name: "TLAY KING",
+    image: "images/tlay-king.png",
+    participants: []
+  },
+  {
+    name: "TLEY QUEEN",
+    image: "images/tley-queen.png",
+    participants: [keri, darya]
+  }
 ];
 
-const regular=[
- {
-  name:"Прорыв года",
-  image:"images/breakthrough-year.png",
-  participants:[keri]
- },
- {
-  name:"ИРЛ-стример года",
-  image:"images/irl-streamer.png"
- },
- {
-  name:"Пара / Шип года",
-  image:"images/ship-year.png"
- },
- {
-  name:"Тренд года",
-  image:"images/trend-year.png"
- },
- {
-  name:"Аудитория года",
-  image:"images/audience-year.png",
-  participants:[keri]
- },
- {
-  name:"Хейт года",
-  image:"images/hate-year.png"
- },
- {
-  name:"Коллаба года",
-  image:"images/collab-year.png"
- }
+/* ОСТАЛЬНЫЕ НОМИНАЦИИ */
+
+const regular = [
+  {
+    name: "Прорыв года",
+    image: "images/breakthrough-year.png",
+    participants: [keri, darya]
+  },
+  {
+    name: "ИРЛ-стример года",
+    image: "images/irl-streamer.png",
+    participants: []
+  },
+  {
+    name: "Пара / Шип года",
+    image: "images/ship-year.png",
+    participants: [daryaAndVanya]
+  },
+  {
+    name: "Тренд года",
+    image: "images/trend-year.png",
+    participants: []
+  },
+  {
+    name: "Аудитория года",
+    image: "images/audience-year.png",
+    participants: [keri, darya]
+  },
+  {
+    name: "Хейт года",
+    image: "images/hate-year.png",
+    participants: []
+  },
+  {
+    name: "Коллаба года",
+    image: "images/collab-year.png",
+    participants: []
+  }
 ];
 
-const modal=document.getElementById("participantsModal");
-const modalTitle=document.getElementById("modalTitle");
-const participantsList=document.getElementById("participantsList");
-const modalClose=document.getElementById("modalClose");
+/* СОЗДАНИЕ КАРТОЧЕК */
 
-function openParticipants(item){
- modalTitle.textContent=item.name;
- participantsList.innerHTML="";
+function makeCard(item) {
+  const card = document.createElement("article");
+  card.className = "card";
 
- if(!item.participants || item.participants.length===0){
-  const empty=document.createElement("p");
-  empty.className="empty-message";
-  empty.textContent="Номинанты пока не добавлены.";
-  participantsList.append(empty);
- }else{
-  item.participants.forEach(person=>{
-   const participant=document.createElement("article");
-   participant.className="participant";
+  const img = document.createElement("img");
+  img.className = "art";
+  img.src = item.image;
+  img.alt = "Обложка номинации " + item.name;
 
-   const photo=document.createElement("img");
-   photo.className="participant-photo";
-   photo.src=person.image;
-   photo.alt=person.name;
+  const content = document.createElement("div");
+  content.className = "card-content";
 
-   const name=document.createElement("h3");
-   name.textContent=person.name;
+  const title = document.createElement("h2");
+  title.textContent = item.name;
 
-   const links=document.createElement("div");
-   links.className="participant-links";
+  const description = document.createElement("p");
+  description.textContent = "Выбери своего номинанта";
 
-   participant.append(photo,name);
+  const button = document.createElement("button");
+  button.className = "vote";
+  button.textContent = "ПРОГОЛОСОВАТЬ";
 
-   if(person.link){
-    const link=document.createElement("a");
-    link.href=person.link;
-    link.textContent="TikTok";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    links.append(link);
-   }
-
-   if(person.telegram){
-    const telegram=document.createElement("a");
-    telegram.href=person.telegram;
-    telegram.textContent="Telegram";
-    telegram.target="_blank";
-    telegram.rel="noopener noreferrer";
-    links.append(telegram);
-   }
-
-   if(links.children.length){
-    participant.append(links);
-   }
-
-   participantsList.append(participant);
+  button.addEventListener("click", () => {
+    openParticipants(item);
   });
- }
 
- modal.classList.add("open");
- modal.setAttribute("aria-hidden","false");
- document.body.classList.add("modal-open");
- modalClose.focus();
+  content.append(title, description, button);
+  card.append(img, content);
+
+  return card;
 }
 
-function closeModal(){
- modal.classList.remove("open");
- modal.setAttribute("aria-hidden","true");
- document.body.classList.remove("modal-open");
+/* ГЛАВНЫЕ КАРТОЧКИ */
+
+const featuredContainer = document.getElementById("featured");
+
+featured.forEach(item => {
+  featuredContainer.appendChild(makeCard(item));
+});
+
+/* ВНЕШНЯЯ КАРУСЕЛЬ */
+
+const track = document.getElementById("regularTrack");
+const counter = document.getElementById("counter");
+const dotsContainer = document.getElementById("dots");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+let slideIndex = 0;
+
+regular.forEach(item => {
+  track.appendChild(makeCard(item));
+});
+
+regular.forEach((item, index) => {
+  const dot = document.createElement("button");
+  dot.className = "dot";
+  dot.setAttribute("aria-label", "Номинация " + (index + 1));
+
+  dot.addEventListener("click", () => {
+    showSlide(index);
+  });
+
+  dotsContainer.appendChild(dot);
+});
+
+function showSlide(index) {
+  slideIndex = Math.max(0, Math.min(index, regular.length - 1));
+
+  track.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+  counter.textContent = `${slideIndex + 1} / ${regular.length}`;
+
+  prev.disabled = slideIndex === 0;
+  next.disabled = slideIndex === regular.length - 1;
+
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === slideIndex);
+  });
 }
 
-modalClose.addEventListener("click",closeModal);
-
-modal.addEventListener("click",event=>{
- if(event.target===modal) closeModal();
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape" && modal.classList.contains("open")){
-  closeModal();
- }
-});
-
-function makeCard(item,isFeatured=false){
- const card=document.createElement("article");
- card.className=isFeatured?"card featured-card":"card slide";
-
- const img=document.createElement("img");
- img.className="art";
- img.src=item.image;
- img.alt="Обложка номинации "+item.name;
-
- const title=document.createElement("h2");
- title.textContent=item.name;
-
- const description=document.createElement("p");
- description.textContent="Выбери своего номинанта";
-
- const button=document.createElement("button");
- button.className="vote";
- button.textContent="ПРОГОЛОСОВАТЬ";
-
- button.addEventListener("click",()=>{
-  openParticipants(item);
- });
-
- card.append(img,title,description,button);
- return card;
-}
-
-const featuredBox=document.getElementById("featured");
-
-featured.forEach(item=>{
- featuredBox.append(makeCard(item,true));
-});
-
-const carousel=document.getElementById("carousel");
-const dotsBox=document.getElementById("dots");
-const counter=document.getElementById("counter");
-const prev=document.getElementById("prev");
-const next=document.getElementById("next");
-
-let current=0;
-
-const slides=regular.map(item=>{
- const slide=makeCard(item);
- carousel.append(slide);
- return slide;
-});
-
-const dots=regular.map((item,index)=>{
- const dot=document.createElement("button");
- dot.className="dot";
- dot.setAttribute("aria-label","Показать номинацию "+item.name);
- dot.addEventListener("click",()=>showSlide(index));
- dotsBox.append(dot);
- return dot;
-});
-
-function showSlide(index){
- current=Math.max(0,Math.min(index,slides.length-1));
-
- slides.forEach((slide,i)=>{
-  slide.classList.toggle("active",i===current);
- });
-
- dots.forEach((dot,i)=>{
-  dot.classList.toggle("active",i===current);
- });
-
- counter.textContent=(current+1)+" / "+slides.length;
-
- prev.disabled=current===0;
- next.disabled=current===slides.length-1;
-}
-
-prev.addEventListener("click",()=>showSlide(current-1));
-next.addEventListener("click",()=>showSlide(current+1));
+prev.addEventListener("click", () => showSlide(slideIndex - 1));
+next.addEventListener("click", () => showSlide(slideIndex + 1));
 
 showSlide(0);
 
-const tg=window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
+/* СВАЙП ВНЕШНЕЙ КАРУСЕЛИ */
+
+let outerTouchStart = 0;
+
+track.addEventListener("touchstart", event => {
+  outerTouchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+
+track.addEventListener("touchend", event => {
+  const difference = event.changedTouches[0].clientX - outerTouchStart;
+
+  if (Math.abs(difference) > 50) {
+    showSlide(slideIndex + (difference < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+/* ВНУТРЕННЯЯ КАРУСЕЛЬ УЧАСТНИКОВ */
+
+const modal = document.getElementById("modal");
+const modalHeading = document.getElementById("modalHeading");
+const participantContent = document.getElementById("participantContent");
+const participantControls = document.getElementById("participantControls");
+const participantCounter = document.getElementById("participantCounter");
+const participantPrev = document.getElementById("participantPrev");
+const participantNext = document.getElementById("participantNext");
+
+let currentParticipants = [];
+let participantIndex = 0;
+
+function openParticipants(item) {
+  currentParticipants = item.participants || [];
+  participantIndex = 0;
+
+  modalHeading.textContent = item.name.toUpperCase();
+  modal.classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+  renderParticipant();
 }
+
+function renderParticipant() {
+  participantContent.innerHTML = "";
+
+  if (currentParticipants.length === 0) {
+    participantControls.style.display = "none";
+
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Номинанты пока не добавлены. Скоро здесь появятся участники!";
+
+    participantContent.appendChild(empty);
+    return;
+  }
+
+  const person = currentParticipants[participantIndex];
+
+  if (currentParticipants.length > 1) {
+    participantControls.style.display = "flex";
+  } else {
+    participantControls.style.display = "none";
+  }
+
+  /* УЧАСТНИК С ФОТО */
+
+  if (person.image) {
+    const photo = document.createElement("img");
+    photo.className = "participant-photo";
+    photo.src = person.image;
+    photo.alt = person.name;
+
+    participantContent.appendChild(photo);
+  } else {
+    /* ПАРА БЕЗ ФОТО */
+
+    const pair = document.createElement("div");
+    pair.className = "pair-name";
+    pair.textContent = person.name;
+
+    participantContent.appendChild(pair);
+  }
+
+  const name = document.createElement("div");
+  name.className = "participant-name";
+  name.textContent = person.name;
+
+  participantContent.appendChild(name);
+
+  if (person.description) {
+    const description = document.createElement("div");
+    description.className = "participant-description";
+    description.textContent = person.description;
+    participantContent.appendChild(description);
+  }
+
+  /* СОЦИАЛЬНЫЕ ССЫЛКИ */
+
+  const links = document.createElement("div");
+  links.className = "participant-links";
+
+  if (person.link) {
+    const tiktok = document.createElement("a");
+    tiktok.className = "social-link";
+    tiktok.href = person.link;
+    tiktok.target = "_blank";
+    tiktok.rel = "noopener noreferrer";
+    tiktok.textContent = "TIKTOK";
+    links.appendChild(tiktok);
+  }
+
+  if (person.telegram) {
+    const telegram = document.createElement("a");
+    telegram.className = "social-link";
+    telegram.href = person.telegram;
+    telegram.target = "_blank";
+    telegram.rel = "noopener noreferrer";
+    telegram.textContent = "TELEGRAM";
+    links.appendChild(telegram);
+  }
+
+  if (links.children.length > 0) {
+    participantContent.appendChild(links);
+  }
+
+  participantCounter.textContent =
+    `${participantIndex + 1} / ${currentParticipants.length}`;
+
+  participantPrev.disabled = participantIndex === 0;
+  participantNext.disabled =
+    participantIndex === currentParticipants.length - 1;
+}
+
+function showParticipant(index) {
+  if (!currentParticipants.length) return;
+
+  participantIndex = Math.max(
+    0,
+    Math.min(index, currentParticipants.length - 1)
+  );
+
+  renderParticipant();
+}
+
+participantPrev.addEventListener("click", () => {
+  showParticipant(participantIndex - 1);
+});
+
+participantNext.addEventListener("click", () => {
+  showParticipant(participantIndex + 1);
+});
+
+/* СВАЙП ВНУТРИ ОКНА УЧАСТНИКОВ */
+
+let participantTouchStart = 0;
+
+participantContent.addEventListener("touchstart", event => {
+  participantTouchStart = event.changedTouches[0].clientX;
+}, { passive: true });
+
+participantContent.addEventListener("touchend", event => {
+  const difference =
+    event.changedTouches[0].clientX - participantTouchStart;
+
+  if (Math.abs(difference) > 50) {
+    showParticipant(participantIndex + (difference < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+/* ЗАКРЫТИЕ ОКНА */
+
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeModal();
+  }
+});
+
 </script>
 
 </body>
