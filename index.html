@@ -426,9 +426,7 @@ main{
  }
 
  .featured-card{min-height:450px}
-
  .featured-card .art{height:310px}
-
  .art{height:205px}
 
  .slide{
@@ -437,7 +435,6 @@ main{
  }
 
  .slide .art{height:220px}
-
  .carousel-controls{gap:18px}
 
  .modal{padding:10px}
@@ -500,13 +497,20 @@ main{
 <div class="modal" id="participantsModal" aria-hidden="true">
  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
-  <h2 class="modal-title" id="modalTitle">TLEY QUEEN</h2>
+  <h2 class="modal-title" id="modalTitle">Номинация</h2>
   <p class="modal-subtitle">ВЫБЕРИ НОМИНАНТА</p>
   <div class="participants-list" id="participantsList"></div>
  </div>
 </div>
 
 <script>
+const keri={
+ name:"Кери",
+ image:"IMG_6854.png",
+ link:"https://www.tiktok.com/@askakinn1235",
+ telegram:"https://t.me/keri_llol"
+};
+
 const featured=[
  {
   name:"TLAY KING",
@@ -515,25 +519,41 @@ const featured=[
  {
   name:"TLEY QUEEN",
   image:"images/tley-queen.png",
-  participants:[
-   {
-    name:"Кери",
-    image:"IMG_6854.png",
-    link:"https://www.tiktok.com/@askakinn1235",
-    telegram:"https://t.me/keri_llol"
-   }
-  ]
+  participants:[keri]
  }
 ];
 
 const regular=[
- {name:"Прорыв года",image:"images/breakthrough-year.png"},
- {name:"ИРЛ-стример года",image:"images/irl-streamer.png"},
- {name:"Пара / Шип года",image:"images/ship-year.png"},
- {name:"Тренд года",image:"images/trend-year.png"},
- {name:"Аудитория года",image:"images/audience-year.png"},
- {name:"Хейт года",image:"images/hate-year.png"},
- {name:"Коллаба года",image:"images/collab-year.png"}
+ {
+  name:"Прорыв года",
+  image:"images/breakthrough-year.png",
+  participants:[keri]
+ },
+ {
+  name:"ИРЛ-стример года",
+  image:"images/irl-streamer.png"
+ },
+ {
+  name:"Пара / Шип года",
+  image:"images/ship-year.png"
+ },
+ {
+  name:"Тренд года",
+  image:"images/trend-year.png"
+ },
+ {
+  name:"Аудитория года",
+  image:"images/audience-year.png",
+  participants:[keri]
+ },
+ {
+  name:"Хейт года",
+  image:"images/hate-year.png"
+ },
+ {
+  name:"Коллаба года",
+  image:"images/collab-year.png"
+ }
 ];
 
 const modal=document.getElementById("participantsModal");
@@ -638,11 +658,7 @@ function makeCard(item,isFeatured=false){
  button.textContent="ПРОГОЛОСОВАТЬ";
 
  button.addEventListener("click",()=>{
-  if(item.participants){
-   openParticipants(item);
-  }else{
-   alert("Номинация: "+item.name+"\nСписок номинантов пока не добавлен.");
-  }
+  openParticipants(item);
  });
 
  card.append(img,title,description,button);
