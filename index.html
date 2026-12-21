@@ -388,7 +388,14 @@ main{
  font-size:19px;
 }
 
-.participant a{
+.participant-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+}
+
+.participant-links a{
  display:inline-block;
  color:#ff9ddd;
  text-decoration:none;
@@ -398,7 +405,7 @@ main{
  border-radius:8px;
 }
 
-.participant a:hover{
+.participant-links a:hover{
  background:#c13c9b33;
 }
 
@@ -512,7 +519,8 @@ const featured=[
    {
     name:"Кери",
     image:"IMG_6854.png",
-    link:"https://www.tiktok.com/@askakinn1235"
+    link:"https://www.tiktok.com/@askakinn1235",
+    telegram:"https://t.me/keri_llol"
    }
   ]
  }
@@ -555,15 +563,31 @@ function openParticipants(item){
    const name=document.createElement("h3");
    name.textContent=person.name;
 
+   const links=document.createElement("div");
+   links.className="participant-links";
+
    participant.append(photo,name);
 
    if(person.link){
     const link=document.createElement("a");
     link.href=person.link;
-    link.textContent="Открыть TikTok";
+    link.textContent="TikTok";
     link.target="_blank";
     link.rel="noopener noreferrer";
-    participant.append(link);
+    links.append(link);
+   }
+
+   if(person.telegram){
+    const telegram=document.createElement("a");
+    telegram.href=person.telegram;
+    telegram.textContent="Telegram";
+    telegram.target="_blank";
+    telegram.rel="noopener noreferrer";
+    links.append(telegram);
+   }
+
+   if(links.children.length){
+    participant.append(links);
    }
 
    participantsList.append(participant);
@@ -655,7 +679,7 @@ const dots=regular.map((item,index)=>{
 });
 
 function showSlide(index){
- current=(index+slides.length)%slides.length;
+ current=Math.max(0,Math.min(index,slides.length-1));
 
  slides.forEach((slide,i)=>{
   slide.classList.toggle("active",i===current);
